@@ -901,3 +901,7 @@ Refreshed PR #14 against main 1e306f5ce1c5c767746efcb97f288a536e83de4a;
 Gradle 8.14.7 are preserved.
 Validation and artifact evidence are maintained in the PR linked from the maintenance record.
 Status: preparation and build verification only; no merge or publication.
+
+
+GOOGLE PLAY OPTIMIZATION PREPARATION — 2026-12-21
+Production 0.1.1/code 2 is live as confirmed by Play Console; prior closed-testing checkpoints above are historical. Prepare 0.1.2/code 3 for February 2027 DEX compliance. Release-only R8/resource shrinking, two persistence-enum keep rules, legacy TSV regression and release artifact guard. See docs/maintenance/PLAY-DEX-OPTIMIZATION-2026-12-21.md. Pending review, CI, signing and Play internal-test verification; no production change.

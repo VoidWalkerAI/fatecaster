@@ -51,6 +51,20 @@ jobs:
           keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab | tee "$RUNNER_TEMP/fatecaster-signer.txt"
           grep -F "SHA256: 5A:B0:50:41:71:A6:26:3E:F4:B1:01:F1:45:30:C6:31:E4:0D:B1:84:41:75:8C:D8:35:31:A7:72:04:02:E2:72" "$RUNNER_TEMP/fatecaster-signer.txt"
 
+      - name: Verify signed release optimization
+        run: |
+          set -euo pipefail
+          python3 scripts/check_release_bundle.py app/build/outputs/bundle/release/app-release.aab app/build/outputs/mapping/release/mapping.txt | tee release-optimization.json
+
+      - name: Retain signed release optimization evidence
+        uses: actions/upload-artifact@v7
+        with:
+          name: FateCaster-signed-release-optimization
+          path: |
+            release-optimization.json
+            app/build/outputs/mapping/release/mapping.txt
+          if-no-files-found: error
+
       - name: Upload signed FateCaster release AAB
         uses: actions/upload-artifact@v7
         with:
