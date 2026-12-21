@@ -1,0 +1,9 @@
+# Google Play DEX optimization — 2026-12-21
+
+Production 0.1.1 (version code 2) was reported at 22.6 MB uncompressed DEX and 0% obfuscation in Play Console. Google Play's app DEX threshold is 10 MB, and its applicable optimization, shrinking and obfuscation thresholds are 25% from February 15, 2027. See [Android vitals guidance](https://developer.android.com/google/play/vitals/code-optimization) and [Play requirements](https://support.google.com/googleplay/android-developer/answer/18852573?hl=en).
+
+Prepare 0.1.2 (code 3; confirm availability in Play before upload). Enable release-only R8 and resource shrinking with optimized defaults; specifically preserve both enums used in the seven-column local history TSV. App ID, SDKs, Gradle, AGP, dependencies, roll rules, UI and signing credentials remain unchanged. Debug behavior is unchanged. Existing signing workflow retains its upload certificate check.
+
+CI builds and verifies the unsigned AAB, retains mappings and a SHA-256/DEX size report. The signed workflow repeats that verification and retains its own mapping. The guard requires R8 metadata and conservatively requires uncompressed DEX below 10,000,000 bytes; if later builds exceed it, use the official Android CLI's `android analyze app-release.aab` to assess all applicable percentages rather than disabling optimization.
+
+Before production: confirm version code, build and verify signed AAB; upload only to Play internal testing after approval; verify bundle metrics; update from installed 0.1.1 in place without clearing data, confirm old HISTORY entries, cast with modifiers/TN, confirm new roll history, reopen after force stop, verify natural 1/20 outcomes and check for startup/crash issues. No publication or release acceptance implied by CI. Android 16+ memory vitals need separate evidence.

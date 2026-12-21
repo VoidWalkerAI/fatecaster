@@ -91,6 +91,35 @@ class CastHistoryStoreTest {
         assertTrue(store.load().isEmpty())
     }
 
+    @Test
+    fun `existing 0_1_1 history keeps its literal outcome names across writes`() {
+        val historyFile = Files.createTempDirectory("fatecaster-upgrade-test")
+            .resolve("cast-history.tsv")
+            .toFile()
+        val legacy = listOf(
+            "4000\t20\t-5\t15\t20\tCRITICAL_SUCCESS\tNATURAL_20",
+            "3000\t1\t10\t11\t5\tCRITICAL_FAILURE\tNATURAL_1",
+            "2000\t10\t0\t10\t10\tSUCCESS\tNONE",
+            "1000\t9\t0\t9\t10\tFAILURE\tNONE"
+        )
+        historyFile.writeText(legacy.joinToString("\n"))
+        val store = CastHistoryStore(historyFile)
+        val previous = store.load()
+        assertEquals(
+            listOf(OutcomeTier.CRITICAL_SUCCESS, OutcomeTier.CRITICAL_FAILURE,
+                OutcomeTier.SUCCESS, OutcomeTier.FAILURE),
+            previous.map { it.outcome }
+        )
+        assertEquals(
+            listOf(NaturalOverride.NATURAL_20, NaturalOverride.NATURAL_1,
+                NaturalOverride.NONE, NaturalOverride.NONE),
+            previous.map { it.naturalOverride }
+        )
+        store.add(record(timestamp = 5000L))
+        assertEquals(legacy, historyFile.readLines().drop(1))
+        assertEquals(previous, CastHistoryStore(historyFile).load().drop(1))
+    }
+
     private fun record(
         timestamp: Long
     ): CastRecord {
