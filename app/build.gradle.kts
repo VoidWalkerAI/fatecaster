@@ -22,10 +22,10 @@ android {
     defaultConfig {
         applicationId = "ai.voidwalker.fatecaster"
 
-        minSdk = 23
+        minSdk = 24
         targetSdk = 36
 
-        versionCode = 3
+        versionCode = 4
         versionName = "0.1.2"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
